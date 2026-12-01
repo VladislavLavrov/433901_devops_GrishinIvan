@@ -10,15 +10,28 @@ builder.Services.AddRazorPages();
 builder.Services.AddOpenTelemetry()
     .WithMetrics(metrics =>
     {
-        // ¬ключаем сбор метрик дл€ HTTP-запросов ASP.NET Core
-        metrics.AddAspNetCoreInstrumentation();
-
-        // явно указываем источники метрик, чтобы Prometheus их увидел
-        metrics.AddMeter("Microsoft.AspNetCore.Hosting");
-        metrics.AddMeter("Microsoft.AspNetCore.Server.Kestrel");
-
-        // ¬ключаем экспорт в формате Prometheus
         metrics.AddPrometheusExporter();
+
+        // ¬строенные метрики ASP.NET Core и Kestrel, как в п. 3.5.5
+        metrics.AddMeter(
+            "Microsoft.AspNetCore.Hosting",
+            "Microsoft.AspNetCore.Server.Kestrel");
+        metrics.AddMeter("Microsoft.AspNetCore.Http.Connections");
+
+        // —чЄтчик расчЄтов из CalculatorController
+        metrics.AddMeter("Calculator.Metrics");
+
+        // √истограмма длительности HTTP-запросов с границами из методички
+        metrics.AddView(
+            "http.server.request.duration",
+            new ExplicitBucketHistogramConfiguration
+            {
+                Boundaries =
+                [
+                    0, 0.005, 0.01, 0.025, 0.05, 0.075, 0.1, 0.25,
+                    0.5, 0.75, 1, 2.5, 5, 7.5, 10
+                ]
+            });
     });
 
 var app = builder.Build();
