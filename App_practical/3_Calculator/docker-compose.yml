@@ -10,9 +10,8 @@ services:
     image: prom/prometheus:latest
     container_name: my-prometheus
     ports:
-      - "9091:9090" # Внешний порт 9091
+      - "9091:9090"
     volumes:
-      # Если файл лежит в папке config, путь будет таким:
       - ./prometheus/config/prometheus.yml:/etc/prometheus/prometheus.yml
     depends_on:
       - web
