@@ -1,0 +1,84 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f6f8;
+    color: #1d2430;
+}
+
+main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+}
+
+h1, h2 {
+    margin: 0 0 8px;
+}
+
+.course {
+    margin: 0 0 8px;
+    color: #5c6b7a;
+    font-size: 14px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #d9e1e8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.hint, .error {
+    margin: 0 0 16px;
+}
+
+.error {
+    color: #9b1c1c;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #e6edf2;
+}
+
+.form {
+    display: grid;
+    gap: 12px;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+}
+
+input, button {
+    font: inherit;
+}
+
+input {
+    padding: 8px 10px;
+    border: 1px solid #c5d0da;
+    border-radius: 8px;
+}
+
+button {
+    width: fit-content;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #1f6feb;
+    color: #fff;
+    cursor: pointer;
+}
+
+td button {
+    background: #8b3a3a;
+}
