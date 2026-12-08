@@ -1,7 +1,0 @@
-services:
-  web:
-    container_name: web-app-calculator-monitoring-3
-    hostname: app
-    build: 3_Calculator/
-    ports:
-      - "0.0.0.0:5203:5003" # Или любой другой внешний порт

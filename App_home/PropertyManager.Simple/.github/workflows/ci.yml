@@ -1,0 +1,30 @@
+name: PropertyManager Simple CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore, build and test
+        run: |
+          dotnet restore PropertyManager.Simple.sln
+          dotnet build PropertyManager.Simple.sln --no-restore
+          dotnet test PropertyManager.Simple.sln --no-build --verbosity normal
+
+  docker-image:
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build application image
+        run: docker build -t propertymanager-simple:ci .

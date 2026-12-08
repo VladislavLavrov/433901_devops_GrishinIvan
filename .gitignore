@@ -9,3 +9,6 @@ packages/
 
 # Visual Studio 2022 cache/options directory
 .vs/
+*.user
+*.suo
+.env
